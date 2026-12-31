@@ -13,6 +13,8 @@ How the plugin connects to the devices, and its limits: [docs/security-and-priva
 
 ## Reporting a vulnerability
 
-Please do **not** open a public issue. Use *Security* → *Report a vulnerability* in this GitHub repository (private vulnerability reporting).
+Please do **not** open a public issue. Use the private [Report a vulnerability](https://github.com/tplnet/homebridge-shelly-plus-1/security/advisories/new) form of this GitHub repository (*Security* → *Report a vulnerability*).
 
-Please include the affected version, a description and, if possible, steps to reproduce. Reports are handled on a best-effort basis (this is a private hobby project, see the disclaimer in the README).
+Please include the affected version, a description and, if possible, steps to reproduce. Reports are handled on a best-effort basis (this is a private hobby project, see the disclaimer in the README). There is no guaranteed response time. Once a fix is released, the issue is published as a GitHub security advisory.
+
+Issues in Homebridge itself belong to [homebridge/homebridge](https://github.com/homebridge/homebridge/security), issues in the firmware of the device to Shelly.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-beta.10 (2026-12-31)
+
+### Changed
+
+- Plugin settings: each device shows whether it has an entry in the settings (*Manual*) or is used automatically (*Automatic*).
+- Plugin settings: for a device the plugin also finds by itself, *Remove entry* is now called *Use automatically*. Before, it looked as if nothing had happened, because the device stayed in the list.
+- Help for devices the search does not find: a restart of the device can help.
+
 ## 0.1.0-beta.9 (2026-12-31)
 
 ### Changed

@@ -138,6 +138,7 @@ describe('settings page: files', () => {
         for (const key of [...used, ...errors]) {
             assert.ok(TEXTS.en[key], key);
         }
+        assert.ok(TEXTS.en.origin_manual && TEXTS.en.origin_automatic);
         for (const status of ['checking', 'connected', 'unreachable', 'otherDevice', 'passwordMissing', 'passwordWrong', 'unsupported']) {
             assert.ok(TEXTS.en[`status_${status}`] && TEXTS.en[`result_${status}`], status);
         }

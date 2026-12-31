@@ -6,7 +6,7 @@ The quickest overview: open the plugin settings. They show for each device wheth
 
 | Message in the log | What to do |
 |---|---|
-| `No Shelly Plus 1 found … other Shelly device(s) answered` | The search works, but the Plus 1 does not answer it. This happens with some devices although they work otherwise. Enter the device ID and IP address, see [Entering a device](#entering-a-device) |
+| `No Shelly Plus 1 found … other Shelly device(s) answered` | The search works, but the Plus 1 does not answer it. This happens with devices that have been running for weeks, although they work otherwise. Restart the device (see [below](#the-search-does-not-find-a-device)) or enter its IP address, see [Entering a device](#entering-a-device) |
 | `No Shelly Plus 1 found … No other Shelly device answered either` | The search does not reach the devices. Docker needs the network mode `host`; VLANs, guest networks and firewalls block it as well. Or enter the device by hand |
 | `The address is not known yet, searching for the device` | The device is known from before, but not its address. If it is not found within a minute, enter it by hand |
 | `Not reachable at … (…), trying again in the background` | Logged once per outage. The plugin tries again at least once per minute and logs `Connected` when the device is back. Often: weak Wi-Fi, no power, or a new IP address |
@@ -18,6 +18,12 @@ The quickest overview: open the plugin settings. They show for each device wheth
 **"No Response" in the Home app.** The plugin shows this on purpose while a device cannot be reached, instead of an old state.
 
 **The name in the device view of the Homebridge UI is wrong.** A name given in the Homebridge UI itself comes first: open the settings of the tile and change it there. Never remove a device from the cache for this – Apple Home would lose its room and automations.
+
+## The search does not find a device
+
+Seen on three devices with firmware 1.7.6, one of which had been running for five weeks: they still worked, but no longer answered the search. After a restart the search found them again.
+
+Restart the device in its web interface, in the Shelly app, or by opening `http://<IP address>/rpc/Shelly.Reboot`. **The light may switch on or off**, depending on the setting for the state after a power cut. As this can happen again, a fixed IP address in the plugin settings is more reliable.
 
 ## Entering a device
 

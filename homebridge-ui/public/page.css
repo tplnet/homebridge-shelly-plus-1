@@ -286,7 +286,7 @@ body.dark-mode #shelly-page .panel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 10px;
+  gap: 4px 8px;
   margin-bottom: 2px;
 }
 #shelly-page .actions {
@@ -304,6 +304,15 @@ body.dark-mode #shelly-page .panel {
   font-weight: 500;
   color: var(--shelly-orange);
   background: color-mix(in srgb, currentColor var(--shelly-tint), transparent);
+}
+#shelly-page .origin {
+  padding: 2px 9px;
+  border: 1px solid var(--shelly-border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--shelly-grey);
 }
 #shelly-page .status::before {
   content: "";
@@ -344,7 +353,6 @@ body.dark-mode #shelly-page .panel {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  padding: 14px 16px;
 }
 #shelly-page .with-button {
   display: flex;

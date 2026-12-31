@@ -223,6 +223,8 @@ function live(update) {
 
 const statusOf = (device) => rules.deviceStatus({ id: idOf(device), exclude: rules.isExcluded(device.data) }, reportOf(device), scanFinished);
 const statusBadge = (status) => element('span', `status ${status}`, t[`status_${status}`]);
+/** Whether a device has an entry in the settings or is used automatically. */
+const originBadge = (origin) => element('span', 'origin', t[`origin_${origin}`]);
 const tile = (kind) => element('div', 'tile', [icon(kind, 26)]);
 
 /** Shows all devices. With `keepOpen` the open card stays untouched, because somebody may be typing there. */
@@ -309,7 +311,7 @@ function automaticCard(device) {
     const name = report?.name || device.name || device.id;
     const status = automaticStatus(device);
     const info = element('div', 'info', [
-        element('div', 'name', [element('h3', '', name), statusBadge(status)]),
+        element('div', 'name', [element('h3', '', name), statusBadge(status), ...(status === 'notAdded' ? [] : [originBadge('automatic')])]),
         element('div', 'sub', joined(device.found ? t.sourceFound : t.sourceKnown, report?.firmware && format(t.firmware, { version: report.firmware }))),
         element('div', 'sub address', joined(device.host, device.id)),
     ]);
@@ -351,7 +353,7 @@ function deviceCard(device) {
         }
         address.textContent = joined(addressOf(device), idOf(device));
     };
-    const info = element('div', 'info', [element('div', 'name', [name, badge]), details, address]);
+    const info = element('div', 'info', [element('div', 'name', [name, badge, ...(device.isNew ? [] : [originBadge('manual')])]), details, address]);
     const actions = [];
     if (device.open) {
         live(update);
@@ -392,13 +394,18 @@ function finishDevice(device) {
     renderDevices({ focusKey: `${idOf(device)}.toggle` });
 }
 
+/** Without its entry the plugin still uses the device, because it finds it or knows it from before. */
+const staysAutomatic = (device) => known.some(({ id }) => id === idOf(device))
+    || (rules.searchEnabled(config) && found.some(({ id }) => id === idOf(device)));
+
 function removeDevice(device) {
     const name = nameOf(device);
+    const text = staysAutomatic(device) ? t.toastAutomatic : t.toastRemove;
     devices = devices.filter((other) => other !== device);
     configChanged();
     renderDevices({ focusKey: 'addDevice' });
-    if (!device.isNew && !device.foreign) {
-        homebridge.toast.info(format(rules.isExcluded(device.data) ? t.toastRemoveHidden : t.toastRemove, { name }));
+    if (!device.isNew) {
+        homebridge.toast.info(format(text, { name }));
     }
 }
 
@@ -504,8 +511,16 @@ function deviceEditor(device) {
         warning,
     ]);
 
-    const remove = button(device.isNew ? 'action' : 'action danger', device.isNew ? t.discard : t.removeEntry, () => removeDevice(device));
-    return [connection, appleHome, element('div', 'buttons', [remove, button('action main', t.done, () => finishDevice(device))])];
+    const remove = button('action', '', () => removeDevice(device));
+    const removeHelp = element('div', 'help');
+    live(() => {
+        const automatic = !device.isNew && staysAutomatic(device);
+        remove.textContent = device.isNew ? t.discard : automatic ? t.useAutomatically : t.removeEntry;
+        remove.classList.toggle('danger', !device.isNew && !automatic);
+        removeHelp.textContent = automatic ? t.useAutomaticallyHelp : '';
+    });
+    const done = button('action main', t.done, () => finishDevice(device));
+    return [connection, appleHome, element('div', 'group', [element('div', 'buttons', [remove, done]), removeHelp])];
 }
 
 /* ---------- general settings ---------- */

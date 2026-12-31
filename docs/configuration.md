@@ -19,7 +19,9 @@ The plugin settings in the Homebridge UI are available in English and German. Th
 | Not set up | Found, but the search of the plugin is off and there is no entry |
 
 - **Add device:** enter the IP address and click *Check*. The device ID and the name are filled in.
+- **Manual** marks devices with an entry in the settings, **Automatic** the ones the plugin uses by itself.
 - **Edit** takes a device found automatically into the settings. It stays in Apple Home.
+- **Use automatically** deletes the entry again. The device stays in Apple Home, because the plugin still finds it. To remove it from Apple Home, use *Hide in Apple Home*.
 - The page only reads from the devices, it never switches them. Changes apply after *Save* and a restart.
 
 ## Options in `config.json`
@@ -66,7 +68,7 @@ The options `websocket.*` of homebridge-shelly-ng and entries for other models a
 
 ## Fixed IP addresses
 
-Recommended for each device (DHCP reservation in the router). The search finds a device again after its address has changed, but not every Shelly Plus 1 answers it.
+Recommended for each device (DHCP reservation in the router). The search finds a device again after its address has changed, but a Shelly Plus 1 may stop answering it after a long time without a restart.
 
 ## Beta versions
 

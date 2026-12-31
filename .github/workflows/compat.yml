@@ -1,0 +1,58 @@
+name: Compatibility & CVE check
+# Runs every Monday, on demand and when dependencies change.
+# 1. CVE: `npm audit` – fails on any known vulnerability in the runtime dependencies.
+# 2. Homebridge: starts the plugin with the newest release, the beta and 1.x (scripts/homebridge-smoke.mjs).
+on:
+  schedule:
+    - cron: '27 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['package.json', 'package-lock.json', '.github/workflows/compat.yml', 'scripts/homebridge-smoke.mjs']
+  pull_request:
+    paths: ['package.json', 'package-lock.json', '.github/workflows/compat.yml', 'scripts/homebridge-smoke.mjs']
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: CVE check (npm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Runtime dependencies (fails on any vulnerability)
+        run: npm audit --omit=dev --audit-level=low
+      - name: Registry signatures and provenance of all dependencies
+        run: npm audit signatures
+      - name: All dependencies incl. dev tools (report only)
+        run: npm audit || true
+
+  homebridge:
+    name: Homebridge ${{ matrix.homebridge }} / Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: ${{ matrix.homebridge == 'beta' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        homebridge: [latest, beta]
+        node: [22, 24, 26]
+        include:
+          - { homebridge: 1, node: 22 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Install homebridge@${{ matrix.homebridge }}
+        run: npm install --no-save --ignore-scripts homebridge@${{ matrix.homebridge }}
+      - name: Start Homebridge with the plugin and simulated devices
+        run: node scripts/homebridge-smoke.mjs

@@ -1,0 +1,51 @@
+name: Release notes
+# Writes the description of a GitHub release from the matching section of CHANGELOG.md
+# (new releases get it automatically from publish.yml). Use it to fill or correct existing releases:
+# Actions > Release notes > Run workflow, tag e.g. v1.2.3 - or "all" for every release of this repository.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.2.3) or "all"
+        required: true
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # create / edit the GitHub releases
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Update release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ "$TAG" = "all" ]; then
+            tags=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
+          else
+            tags="$TAG"
+          fi
+          for tag in $tags; do
+            rm -f previous.md
+            # keep the "Checked for this release" section written by the publish run
+            gh release view "$tag" --json body --jq .body > previous.md 2> /dev/null || rm -f previous.md
+            if node scripts/release-notes.mjs "${tag#v}" "$tag" --keep-checks=previous.md > notes.md; then
+              if gh release view "$tag" > /dev/null 2>&1; then
+                gh release edit "$tag" --notes-file notes.md
+              else
+                gh release create "$tag" --title "${tag#v}" --notes-file notes.md --verify-tag
+              fi
+              echo "Updated $tag"
+            else
+              echo "::warning::No CHANGELOG.md section for $tag - release left unchanged"
+            fi
+          done

@@ -1,0 +1,72 @@
+{
+  "name": "@tplnet/homebridge-shelly-plus-1",
+  "displayName": "Homebridge Shelly Plus 1 (tplnet)",
+  "type": "module",
+  "version": "0.1.0-beta.6",
+  "description": "Keeps the Shelly Plus 1 (SNSW-001X16EU) working in Apple Home: maintained, local, only for this device. Drop-in replacement for homebridge-shelly-ng.",
+  "author": "tplnet",
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/tplnet/homebridge-shelly-plus-1#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tplnet/homebridge-shelly-plus-1.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tplnet/homebridge-shelly-plus-1/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "supports-hap",
+    "shelly",
+    "shelly-plus-1",
+    "shelly-plus",
+    "snsw-001x16eu",
+    "apple-home",
+    "homekit"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist/**/*.js",
+    "config.schema.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "build": "rimraf ./dist && tsc",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "coverage": "npm run build && node scripts/coverage.mjs \"test/*.test.mjs\"",
+    "check": "npm audit --omit=dev --audit-level=low && npm run lint && npm test && node scripts/homebridge-smoke.mjs",
+    "malware": "node scripts/malware-scan.mjs",
+    "smoke": "npm run build && node scripts/homebridge-smoke.mjs",
+    "prepublishOnly": "npm run lint && npm run build",
+    "preversion": "npm run check",
+    "version": "node scripts/release-notes.mjs > /dev/null",
+    "postversion": "git push --follow-tags"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/multicast-dns": "^7.2.4",
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "homebridge": "^2.6.0",
+    "rimraf": "^6.1.7",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
+  },
+  "dependencies": {
+    "multicast-dns": "^7.2.5",
+    "ws": "^8.23.4"
+  }
+}

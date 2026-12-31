@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an idea for the Shelly Plus 1.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The purpose of this plugin is to keep the **Shelly Plus 1** working with current Homebridge versions. It is meant to stay small: support for other models is not planned, and there is no guarantee that an idea will be implemented.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like the plugin to do?
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What for?
+      description: The situation in which you would use it.

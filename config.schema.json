@@ -1,0 +1,115 @@
+{
+  "pluginAlias": "ShellyNG",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Only for the **Shelly Plus 1** (model SNSW-001X16EU, UL version SNSW-001X15UL). Devices are searched for automatically. If one is not found, enter it below with its ID and IP address.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Shelly NG",
+        "description": "Shown in the Homebridge log."
+      },
+      "debug": {
+        "title": "Debug log",
+        "type": "boolean",
+        "default": false,
+        "description": "Writes the search for devices, connections and all messages of the devices to the log. Contains device IDs and IP addresses, never passwords. Only turn it on to find a problem."
+      },
+      "mdns": {
+        "title": "Search for devices",
+        "type": "object",
+        "properties": {
+          "enable": {
+            "title": "Find devices automatically",
+            "type": "boolean",
+            "default": true,
+            "description": "Also finds a device again when its IP address has changed."
+          },
+          "interface": {
+            "title": "Network interface",
+            "type": "string",
+            "placeholder": "e.g. eth0 or 192.0.2.10",
+            "description": "Usually left empty. Only for a Homebridge host with several networks."
+          }
+        }
+      },
+      "devices": {
+        "title": "Devices",
+        "type": "array",
+        "items": {
+          "title": "Device",
+          "type": "object",
+          "properties": {
+            "id": {
+              "title": "Device ID",
+              "type": "string",
+              "placeholder": "e.g. shellyplus1-aabbccddeeff",
+              "description": "Shown in the web interface of the device under Settings > Device information."
+            },
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "description": "Name in the log and in the device view of the Homebridge UI. A name chosen in the Home app is changed there."
+            },
+            "hostname": {
+              "title": "IP address or host name",
+              "type": "string",
+              "placeholder": "e.g. 192.0.2.100",
+              "description": "Only if the device is not found automatically."
+            },
+            "password": {
+              "title": "Password",
+              "type": "string",
+              "description": "Only if the web interface of the device is protected by a password. Saved in config.json as plain text."
+            },
+            "exclude": {
+              "title": "Hide this device in Apple Home",
+              "type": "boolean",
+              "default": false,
+              "description": "Removes the device from Apple Home, including its room and automations."
+            },
+            "switch:0": {
+              "title": "Relay",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "title": "Show as",
+                  "type": "string",
+                  "default": "switch",
+                  "oneOf": [
+                    { "title": "Switch", "enum": ["switch"] },
+                    { "title": "Outlet", "enum": ["outlet"] }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "layout": [
+    "name",
+    "mdns.enable",
+    "mdns.interface",
+    {
+      "key": "devices",
+      "type": "array",
+      "title": "Devices (optional)",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "devices[].id",
+        "devices[].name",
+        "devices[].hostname",
+        { "key": "devices[].password", "type": "password" },
+        "devices[].switch:0.type",
+        "devices[].exclude"
+      ]
+    },
+    "debug"
+  ]
+}

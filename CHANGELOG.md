@@ -1,0 +1,70 @@
+# Changelog
+
+## 0.1.0-beta.7 (2026-12-31)
+
+First version on npm. The plugin works like 0.1.0-beta.6.
+
+### Changed
+
+- README and plugin settings say clearly that the plugin is only for the Shelly Plus 1 (`SNSW-001X16EU`, UL version `SNSW-001X15UL`) and what it is for.
+- New pages: migrating, troubleshooting, security and privacy.
+
+## 0.1.0-beta.6 (2026-12-31)
+
+### Fixed
+
+- A device that hangs without ending the connection no longer leaves open connections behind. Until now, one more could stay open with each new attempt (about one per minute). For this the plugin uses the library `ws` instead of the WebSocket client of Node.js, which cannot cut off a connection.
+- Names with characters Apple Home does not accept (e.g. emojis or slashes) are cleaned up instead of causing warnings in the log.
+
+### Security
+
+- Messages of a device are limited to 256 KB.
+
+## 0.1.0-beta.5 (2026-12-31)
+
+### Fixed
+
+- The name of a device from the plugin settings is shown in the device view of the Homebridge UI, also for devices that exist already. Without a name in the settings nothing changes.
+
+## 0.1.0-beta.4 (2026-12-31)
+
+### Changed
+
+- Log: devices without a name of their own are shown with their ID instead of all as "Shelly Plus 1".
+
+## 0.1.0-beta.3 (2026-12-31)
+
+### Fixed
+
+- Search for devices: the plugin now also asks from a port of its own on each network interface, so that devices answer directly. Until now it depended on answers to everybody (multicast), which can get lost, e.g. between Wi-Fi and cable.
+- Search for devices: an answer without an address is used as well, with the address of the sender.
+- With the option *Network interface*, the search did not receive any multicast answers on Linux.
+
+## 0.1.0-beta.2 (2026-12-31)
+
+### Added
+
+- Switch **Debug log** in the plugin settings: shows the search for devices, connections and all messages of the devices, without the debug mode of Homebridge.
+- The log shows that the plugin searches for devices, and after 20 seconds that no Shelly Plus 1 was found. It also tells whether other Shelly devices answered, so whether the search reaches the network at all (e.g. from a Docker container).
+
+## 0.1.0-beta.1 (2026-12-31)
+
+First version: a small replacement for [homebridge-shelly-ng](https://github.com/alexryd/homebridge-shelly-ng) 1.6.0, for the Shelly Plus 1 only.
+
+### Changed
+
+- Rooms, names and automations in Apple Home are kept, the configuration stays as it is (same platform name and accessory IDs, checked against the accessory cache of homebridge-shelly-ng 1.6.0).
+- A device that cannot be reached shows "No Response" in Apple Home instead of its last known state.
+- Other Shelly models are not supported. Their accessories are kept, but cannot be controlled.
+
+### Fixed
+
+- A command from Apple Home is always sent, also if the plugin believes that the relay is in that state already.
+- After a connection was lost, the state of the relay is read again. It is also checked every 30 seconds.
+- The plugin connects again after an orderly restart of the device, and after at most one minute.
+- A device whose IP address has changed is found again without a restart of Homebridge.
+
+### Security
+
+- One runtime dependency (`multicast-dns`) instead of the library `shellies-ng` and its dependencies.
+- Before a device is switched, its ID is checked: another device at the same address is never switched.

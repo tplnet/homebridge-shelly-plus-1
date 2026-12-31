@@ -1,0 +1,62 @@
+name: Bug report
+description: Something doesn't work as expected with a Shelly Plus 1.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [troubleshooting](https://github.com/tplnet/homebridge-shelly-plus-1/blob/main/docs/troubleshooting.md) first.
+        This plugin only supports the **Shelly Plus 1** (model SNSW-001X16EU, UL version SNSW-001X15UL). Reports about other models are closed.
+        This is a private hobby project: reports are handled best effort, without guarantee.
+        **Security problems:** please don't open an issue, use *Security* → *Report a vulnerability* instead.
+  - type: dropdown
+    id: model
+    attributes:
+      label: Device model
+      description: Shown in the web interface of the device, or in the answer of http://<IP address>/rpc/Shelly.GetDeviceInfo
+      options:
+        - Shelly Plus 1, SNSW-001X16EU
+        - Shelly Plus 1 UL, SNSW-001X15UL
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware of the device
+      placeholder: e.g. 1.7.6
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: homebridge-version
+    attributes:
+      label: Homebridge and Node.js version
+      placeholder: e.g. Homebridge 2.6.0, Node.js 24.1.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: e.g. Synology DSM 7, Raspberry Pi OS, Docker
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        The log around the time of the problem, with **Debug log** turned on in the plugin settings.
+        It contains device IDs and IP addresses: remove what you don't want to share.
+      render: text

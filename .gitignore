@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tgz
+.DS_Store
+.env
+
+# files saved from a chat by the Claude app
+Claude outputs/
+
+# notes for Claude sessions, only kept locally
+CLAUDE.md
+
+# original icon files (the README uses docs/images/icon.png)
+icon/

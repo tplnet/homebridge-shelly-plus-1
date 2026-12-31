@@ -1,0 +1,102 @@
+name: Publish to npm
+# Triggered by pushing a version tag, e.g. `npm version patch && git push --follow-tags`.
+#
+# The package is only STAGED on npm (trusted publishing with the stage-only permission).
+# It becomes public after a maintainer approves it with 2FA / passkey:
+#   npmjs.com > package > Staged Packages, or `npm stage approve <stage-id>`.
+# A compromised workflow or repository therefore cannot publish on its own.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # create the GitHub release
+      id-token: write   # npm trusted publishing (OIDC) + provenance, signature of the release files
+      attestations: write   # build provenance of the package (signed, attached to the GitHub release)
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Update npm (npm stage publish needs npm >= 11.15.0; exact version, update it by hand)
+        run: npm install -g npm@12.2.3 && npm --version
+      - name: Check tag matches package.json version
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Check release notes in CHANGELOG.md
+        run: node scripts/release-notes.mjs "${GITHUB_REF_NAME#v}" > /dev/null
+      - run: npm ci --ignore-scripts
+      - name: CVE check (runtime dependencies)
+        run: npm audit --omit=dev --audit-level=low
+      - name: Registry signatures and provenance of all dependencies (npm audit signatures)
+        run: npm audit signatures
+      - run: npm run lint
+      - run: npm run build
+      - name: Compatibility check with the newest Homebridge release
+        run: |
+          npm install --no-save homebridge@latest && npm run smoke
+          echo "HOMEBRIDGE_VERSION=$(node -p "require('homebridge/package.json').version")" >> "$GITHUB_ENV"
+      - name: Tests (simulated Shelly Plus 1)
+        run: npm test
+      - name: Malware scan (OSV + ClamAV)
+        uses: ./.github/actions/malware-scan
+      - name: Pack the package (the same file goes to npm and to the GitHub release)
+        id: pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/release"
+          FILE=$(ls "$RUNNER_TEMP"/release/*.tgz)
+          test -f "$FILE"
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+      - name: Sign the build provenance of the package
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ steps.pack.outputs.file }}
+      - name: Stage the package on npm
+        shell: bash   # -eo pipefail: fail the step if npm fails despite tee
+        env:
+          PACKAGE_FILE: ${{ steps.pack.outputs.file }}
+        run: |
+          TAG_ARGS=""
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            # Pre-releases (e.g. v1.4.0-beta.1) must not become the default version in the Homebridge UI.
+            # They get the npm dist-tag named after their identifier (beta, alpha): the Homebridge UI offers
+            # newer betas to users who run a beta only through the dist-tag "beta".
+            PRE_ID="${GITHUB_REF_NAME#*-}"; PRE_ID="${PRE_ID%%.*}"
+            # A release candidate goes to the testers of the betas as well.
+            if [ "$PRE_ID" = "rc" ]; then PRE_ID=beta; fi
+            TAG_ARGS="--tag ${PRE_ID}"
+          fi
+          npm stage publish "$PACKAGE_FILE" $TAG_ARGS 2>&1 | tee stage.log
+          STAGE_ID=$(grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' stage.log | tail -1 || true)
+          {
+            echo "### ${GITHUB_REF_NAME} staged on npm – approval required"
+            echo ""
+            echo "Approve with your passkey on npmjs.com (package > Staged Packages) or run:"
+            echo ""
+            echo "    npm stage approve ${STAGE_ID:-<stage-id from npm stage list>}"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_FILE: ${{ steps.pack.outputs.file }}
+          BUNDLE_FILE: ${{ steps.attest.outputs.bundle-path }}
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          FLAGS=""
+          if [[ "$VERSION" == *-* ]]; then FLAGS="--prerelease"; fi
+          PROVENANCE=1 node scripts/release-notes.mjs "$VERSION" --checks > release-notes.md
+          # Signed build provenance next to the package, under the usual file name
+          PROVENANCE_FILE="${PACKAGE_FILE%.tgz}.intoto.jsonl"
+          cp "$BUNDLE_FILE" "$PROVENANCE_FILE"
+          gh release create "$GITHUB_REF_NAME" "$PACKAGE_FILE" "$PROVENANCE_FILE" --verify-tag --title "$VERSION" --notes-file release-notes.md --generate-notes $FLAGS

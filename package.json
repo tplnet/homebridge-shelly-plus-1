@@ -2,7 +2,7 @@
   "name": "@tplnet/homebridge-shelly-plus-1",
   "displayName": "Homebridge Shelly Plus 1 (tplnet)",
   "type": "module",
-  "version": "0.1.0-beta.8",
+  "version": "0.1.0-beta.9",
   "description": "Keeps the Shelly Plus 1 (SNSW-001X16EU) working in Apple Home: maintained, local, only for this device. Drop-in replacement for homebridge-shelly-ng.",
   "author": "tplnet",
   "license": "GPL-3.0-only",

@@ -17,7 +17,8 @@ import { MockPlus1, until } from '../test/mock-plus1.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const pkg = read('package.json');
-const PORT = 51998;
+// Below the range from which the system takes random ports (Linux: from 32768, macOS: from 49152), so that they are not in use by chance
+const PORT = 21998;
 const PIN = '846-15-327';
 const FIXTURE = 'test/fixtures/cached-accessories-shelly-ng-1.6.0.json';
 

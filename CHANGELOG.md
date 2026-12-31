@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-beta.9 (2026-12-31)
+
+### Changed
+
+- Plugin settings: devices and general settings are on two tabs.
+- Plugin settings: the network interface is no longer shown, because hardly anybody needs it. A saved value is kept and still used, see `mdns.interface` in the [configuration](https://github.com/tplnet/homebridge-shelly-plus-1/blob/main/docs/configuration.md).
+
 ## 0.1.0-beta.8 (2026-12-31)
 
 The control of the devices is unchanged. Existing settings are kept.

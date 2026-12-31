@@ -187,7 +187,7 @@ async function scan() {
     byId('error').hidden = true;
     renderDevices({ keepOpen: true });
     try {
-        const { durationMs } = await homebridge.request('/scan', { scanId: id, networkInterface: config.mdns?.interface?.trim() });
+        const { durationMs } = await homebridge.request('/scan', { scanId: id, networkInterface: config.mdns?.interface });
         if (!scanFinished) {
             showProgress(durationMs);
         }
@@ -510,44 +510,45 @@ function deviceEditor(device) {
 
 /* ---------- general settings ---------- */
 
-function renderSettings(focusKey) {
-    const textRow = (key, value, placeholder, onInput) => {
-        const input = textInput(key, value, onInput);
-        input.placeholder = placeholder;
-        return element('label', 'item stacks', [labelled(t[key], t[`${key}Help`]), input]);
-    };
-    const name = textRow('pluginName', config.name, rules.DEFAULT_NAME, (value) => configChanged({ name: value }));
-    name.addEventListener('change', ({ target }) => {
-        if (!target.value.trim()) {
-            target.value = rules.DEFAULT_NAME; // without a name the plugin log of the Homebridge UI stays empty
+function renderSettings() {
+    const name = textInput('pluginName', config.name, (value) => configChanged({ name: value }));
+    name.placeholder = rules.DEFAULT_NAME;
+    name.addEventListener('change', () => {
+        if (!name.value.trim()) {
+            name.value = rules.DEFAULT_NAME; // without a name the plugin log of the Homebridge UI stays empty
             configChanged({ name: rules.DEFAULT_NAME });
         }
     });
-    const search = rules.searchEnabled(config);
     const general = [
-        name,
-        switchRow('item', 'search', search, (enable) => {
+        element('label', 'item stacks', [labelled(t.pluginName, t.pluginNameHelp), name]),
+        switchRow('item', 'search', rules.searchEnabled(config), (enable) => {
             configChanged({ mdns: { ...config.mdns, enable } });
-            renderSettings('search');
             renderDevices({ keepOpen: true });
         }),
     ];
-    if (search) {
-        general.push(textRow('networkInterface', config.mdns?.interface, '', (value) => {
-            configChanged({ mdns: { enable: true, ...config.mdns, interface: value.trim() } });
-        }));
-    }
     const debug = switchRow('item', 'debug', config.debug === true, (on) => configChanged({ debug: on }));
     const section = (title, rows) => element('section', '', [element('div', 'section-head', [sectionTitle(title, '')]), panel(rows)]);
-    byId('settings').replaceChildren(section(t.general, general), section(t.troubleshooting, [debug]));
-    if (focusKey) {
-        focusOn(focusKey);
-    }
+    byId('panel-settings').replaceChildren(section(t.general, general), section(t.troubleshooting, [debug]));
 }
 
 /* ---------- page ---------- */
 
 const rescan = byId('rescan');
+
+function showTab(selected) {
+    for (const name of ['devices', 'settings']) {
+        byId(`tab-${name}`).setAttribute('aria-selected', String(name === selected));
+        byId(`panel-${name}`).hidden = name !== selected;
+    }
+    rescan.hidden = selected !== 'devices';
+}
+
+for (const name of ['devices', 'settings']) {
+    byId(`tab-${name}`).textContent = t[name];
+    byId(`tab-${name}`).addEventListener('click', () => showTab(name));
+}
+showTab('devices');
+
 rescan.firstElementChild.textContent = t.rescan;
 rescan.prepend(icon('search', 18));
 rescan.setAttribute('aria-label', t.rescan);

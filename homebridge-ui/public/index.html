@@ -29,6 +29,11 @@
 <div id="shelly-page">
   <span id="shelly-theme" class="primary-text" hidden></span>
 
+  <div class="tabs" role="tablist">
+    <button id="shelly-tab-devices" type="button" role="tab" aria-controls="shelly-panel-devices"></button>
+    <button id="shelly-tab-settings" type="button" role="tab" aria-controls="shelly-panel-settings"></button>
+  </div>
+
   <div class="head">
     <img src="icon.png" alt="" />
     <div>
@@ -37,15 +42,15 @@
     </div>
     <button id="shelly-rescan" type="button" class="action main"><span></span></button>
   </div>
-  <div id="shelly-progress" class="progress-line" aria-hidden="true" hidden><div></div></div>
-  <div id="shelly-error" class="alert alert-warning small" role="alert" hidden></div>
 
-  <section>
+  <section id="shelly-panel-devices" role="tabpanel" aria-labelledby="shelly-tab-devices">
+    <div id="shelly-progress" class="progress-line" aria-hidden="true" hidden><div></div></div>
+    <div id="shelly-error" class="alert alert-warning small" role="alert" hidden></div>
     <div id="shelly-devices-head" class="section-head"></div>
     <div id="shelly-devices"></div>
     <div id="shelly-hint" class="hint" hidden></div>
   </section>
-  <div id="shelly-settings"></div>
+  <div id="shelly-panel-settings" role="tabpanel" aria-labelledby="shelly-tab-settings" hidden></div>
 
   <p id="shelly-invalid" class="error" role="status" hidden></p>
 </div>

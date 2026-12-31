@@ -6,7 +6,7 @@ The format is the one of homebridge-shelly-ng. All options are optional.
 
 ## Settings page
 
-The plugin settings in the Homebridge UI contain all options, in English or German. The page searches the network and shows each device with its status:
+The plugin settings in the Homebridge UI are available in English and German. The tab *Settings* has the name of the plugin, the automatic search and the debug log. The tab *Devices* searches the network and shows each device with its status:
 
 | Status | Meaning |
 | --- | --- |
@@ -47,7 +47,7 @@ The plugin settings in the Homebridge UI contain all options, in English or Germ
 | `platform` | | Must be `ShellyNG` |
 | `name` | | Name in the Homebridge log |
 | `mdns.enable` | `true` | Find devices automatically, also after their IP address has changed |
-| `mdns.interface` | | Name or address of the network interface for the search, for a host with several networks |
+| `mdns.interface` | | Name or address of the network interface for the search, for a host with several networks. Only in `config.json`, not on the settings page |
 | `debug` | `false` | Debug log: search, connections and all messages of the devices. Contains device IDs and IP addresses, never passwords. |
 | `devices[].id` | | Device ID, `shellyplus1-` and 12 characters. Required for each entry. |
 | `devices[].name` | name of the device | Name in the log and in the device view of the Homebridge UI. A name chosen in the Home app is changed there. |

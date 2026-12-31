@@ -148,7 +148,7 @@ describe('settings page: files', () => {
 
     it('is complete and part of the package', () => {
         const html = read('homebridge-ui/public/index.html');
-        for (const [, id] of page.matchAll(/byId\('([\w-]+)'\)/g)) {
+        for (const [, id] of [...page.matchAll(/byId\('([\w-]+)'\)/g), ...['devices', 'settings'].flatMap((tab) => [['', `tab-${tab}`], ['', `panel-${tab}`]])]) {
             assert.ok(html.includes(`id="shelly-${id}"`), id);
         }
         for (const [, name] of page.matchAll(/icon\('(\w+)'/g)) {

@@ -1,0 +1,56 @@
+name: Device report
+description: Tell us whether your Shelly Plus 1 works, above all the UL version or a newer firmware.
+labels: [device report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports help other users. The maintainer can only test the international version (`SNSW-001X16EU`), so reports about the **UL version** are especially welcome.
+        This plugin only supports the **Shelly Plus 1**. Reports about other models are closed.
+  - type: dropdown
+    id: model
+    attributes:
+      label: Device model
+      description: Shown in the web interface of the device, or in the answer of http://<IP address>/rpc/Shelly.GetDeviceInfo
+      options:
+        - Shelly Plus 1, SNSW-001X16EU
+        - Shelly Plus 1 UL, SNSW-001X15UL
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware of the device
+      placeholder: e.g. 1.7.6
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Does it work?
+      options:
+        - Works
+        - Works partly (please describe below)
+        - Doesn't work
+    validations:
+      required: true
+  - type: dropdown
+    id: search
+    attributes:
+      label: Does the plugin find the device automatically?
+      options:
+        - "Yes"
+        - No, it needs its IP address in the plugin settings
+        - I don't know
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What works and what doesn't – switching, state after using the wall switch, reconnecting after a power cut, password.

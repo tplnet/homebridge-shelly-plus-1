@@ -2,6 +2,8 @@
 
 [← Back to the README](../README.md)
 
+The quickest overview: open the plugin settings. They show for each device whether the plugin can reach it, and what is wrong if not.
+
 | Message in the log | What to do |
 |---|---|
 | `No Shelly Plus 1 found … other Shelly device(s) answered` | The search works, but the Plus 1 does not answer it. This happens with some devices although they work otherwise. Enter the device ID and IP address, see [Entering a device](#entering-a-device) |
@@ -20,12 +22,14 @@
 ## Entering a device
 
 1. Find the IP address, e.g. in the router or the Shelly app.
-2. Open `http://<IP address>/rpc/Shelly.GetDeviceInfo` in a browser. The answer has to contain `"model":"SNSW-001X16EU"` or `SNSW-001X15UL`. The value of `id` is the device ID, e.g. `shellyplus1-aabbccddeeff`.
-3. Enter both in the plugin settings under *Devices* and restart.
+2. Click **Add device** in the plugin settings, enter the IP address and click **Check**. The device ID is filled in; if it is not a Shelly Plus 1, the page says so.
+3. Click **Done**, then **Save**, and restart.
 4. Give the device a fixed address (DHCP reservation in the router).
+
+Without the Homebridge UI: open `http://<IP address>/rpc/Shelly.GetDeviceInfo` in a browser. The value of `id` is the device ID, `model` has to be `SNSW-001X16EU` or `SNSW-001X15UL`.
 
 ## Reporting a problem
 
-Turn on **Debug log** in the plugin settings, restart, wait about 30 seconds and repeat the problem. Then open an issue at <https://github.com/tplnet/homebridge-shelly-plus-1/issues> with the log. It contains device IDs and IP addresses, but no passwords: remove what you don't want to share. Turn the debug log off again afterwards.
+Turn on **Debug log** in the plugin settings, restart, wait about 30 seconds and repeat the problem. Then open a [bug report](https://github.com/tplnet/homebridge-shelly-plus-1/issues/new/choose) with the log. It contains device IDs and IP addresses, but no passwords: remove what you don't want to share. Turn the debug log off again afterwards.
 
 Only problems with the Shelly Plus 1 can be handled.

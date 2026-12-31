@@ -21,7 +21,8 @@ Keeps the **Shelly Plus 1** (model **`SNSW-001X16EU`**) working in **Apple Home*
 
 - **Switch and see the state:** also follows the wall switch, usually within a second
 - **Local:** talks to the device directly, no cloud, no data collection
-- **Small:** one device, two runtime dependencies
+- **Clear settings page:** shows each device with its connection, checks address and password, in English and German
+- **Small:** one device, three runtime dependencies
 - **Drop-in replacement** for `homebridge-shelly-ng`: configuration, rooms and automations of the Shelly Plus 1 are kept
 
 > **Note:** Private hobby project, developed in spare time with the help of AI tools. Use at your own risk; support is best effort. See the [disclaimer](#disclaimer).
@@ -97,7 +98,7 @@ Your configuration, the child bridge and the Shelly Plus 1 accessories in Apple 
 
 ## Configuration
 
-Devices are searched for automatically:
+The **plugin settings** in the Homebridge UI show all devices found, whether the plugin can reach them, and what is wrong if not. The same in `config.json` – devices are searched for automatically:
 
 ```json
 {
@@ -107,7 +108,7 @@ Devices are searched for automatically:
 }
 ```
 
-Some devices do not answer the search. Entering them with a fixed IP address always works, also in the plugin settings under *Devices*:
+Some devices do not answer the search. Entering them with a fixed IP address always works: click **Add device** in the plugin settings, enter the IP address and click **Check**, which also reads the device ID. In `config.json`:
 
 ```json
 {
@@ -158,7 +159,7 @@ This plugin collects **no data about you** and contains **no telemetry, analytic
 ## Contributing
 
 - **Report a problem** with a Shelly Plus 1, with a debug log: [Reporting a problem](https://github.com/tplnet/homebridge-shelly-plus-1/blob/main/docs/troubleshooting.md#reporting-a-problem).
-- **Tell us whether the UL version works** (`SNSW-001X15UL`), the maintainer does not have one.
+- **Tell us whether the UL version works** (`SNSW-001X15UL`) with a [device report](https://github.com/tplnet/homebridge-shelly-plus-1/issues/new/choose), the maintainer does not have one.
 - **Test a beta**, see [Beta versions](https://github.com/tplnet/homebridge-shelly-plus-1/blob/main/docs/configuration.md#beta-versions).
 - **Contribute code:** see [Development](https://github.com/tplnet/homebridge-shelly-plus-1/blob/main/docs/development.md). Please open an issue before a larger change.
 

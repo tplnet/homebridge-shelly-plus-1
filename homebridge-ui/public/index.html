@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="page.css" />
+
+<!-- icons (stroke = text colour) -->
+<svg class="d-none" aria-hidden="true">
+  <defs>
+    <symbol id="shelly-icon-switch" viewBox="0 0 24 24">
+      <rect x="6" y="2.5" width="12" height="19" rx="3" />
+      <rect x="9.2" y="6" width="5.6" height="12" rx="1.4" />
+      <path d="M9.2 12h5.6" />
+    </symbol>
+    <symbol id="shelly-icon-outlet" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="4" />
+      <circle cx="12" cy="12" r="5.6" />
+      <path d="M9.8 12h.01M14.2 12h.01" />
+    </symbol>
+    <symbol id="shelly-icon-add" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="shelly-icon-close" viewBox="0 0 24 24">
+      <path d="M6 15l6-6 6 6" />
+    </symbol>
+    <symbol id="shelly-icon-search" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.3 6.2" />
+      <path d="M20 5v6h-6" />
+    </symbol>
+  </defs>
+</svg>
+
+<div id="shelly-page">
+  <span id="shelly-theme" class="primary-text" hidden></span>
+
+  <div class="head">
+    <img src="icon.png" alt="" />
+    <div>
+      <h2>Shelly Plus 1</h2>
+      <div id="shelly-details" class="sub" aria-live="polite"></div>
+    </div>
+    <button id="shelly-rescan" type="button" class="action main"><span></span></button>
+  </div>
+  <div id="shelly-progress" class="progress-line" aria-hidden="true" hidden><div></div></div>
+  <div id="shelly-error" class="alert alert-warning small" role="alert" hidden></div>
+
+  <section>
+    <div id="shelly-devices-head" class="section-head"></div>
+    <div id="shelly-devices"></div>
+    <div id="shelly-hint" class="hint" hidden></div>
+  </section>
+  <div id="shelly-settings"></div>
+
+  <p id="shelly-invalid" class="error" role="status" hidden></p>
+</div>
+
+<script type="module" src="page.js"></script>

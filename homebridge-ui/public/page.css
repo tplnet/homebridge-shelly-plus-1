@@ -1,0 +1,494 @@
+/* Styles of the plugin settings page; colours and dark mode follow the Homebridge UI. */
+/* Neutral colours are mixed from the text colour, the accent comes from the Homebridge theme (see applyAccent). */
+#shelly-page {
+  --shelly-accent: currentColor;
+  --shelly-switch: var(--shelly-accent);
+  --shelly-line: color-mix(in srgb, currentColor 15%, transparent);
+  --shelly-border: color-mix(in srgb, currentColor 35%, transparent);
+  --shelly-soft: color-mix(in srgb, currentColor 7%, transparent);
+  --shelly-muted: color-mix(in srgb, currentColor 72%, transparent);
+  --shelly-selected: #fff;
+  --shelly-field: #fff;
+  --shelly-green: #146c43;
+  --shelly-violet: #4a2a93;
+  --shelly-orange: #854700;
+  --shelly-grey: #495057;
+  --shelly-red: #b3261e;
+  --shelly-tint: 14%;
+  padding: 2px;
+}
+body.dark-mode #shelly-page {
+  --shelly-selected: #46464d;
+  --shelly-field: rgb(0 0 0 / 22%);
+  --shelly-green: #8fe3b4;
+  --shelly-violet: #cdbdf5;
+  --shelly-orange: #ffc78a;
+  --shelly-grey: #d3d6dc;
+  --shelly-red: #ffb4ab;
+  --shelly-tint: 18%;
+}
+#shelly-page [hidden] {
+  display: none;
+}
+
+/* texts */
+#shelly-page h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+#shelly-page h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#shelly-page h4 {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+#shelly-page .sub {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--shelly-muted);
+  overflow-wrap: anywhere;
+}
+#shelly-page .address {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+#shelly-page .label {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+#shelly-page .line .label {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+#shelly-page .help {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--shelly-muted);
+}
+#shelly-page .error {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--shelly-red);
+}
+#shelly-page :is(.help, .error, .sub):empty {
+  display: none;
+}
+#shelly-page .hint {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--shelly-muted);
+  background: var(--shelly-soft);
+}
+#shelly-page .hint p {
+  margin: 0;
+}
+#shelly-page .hint p + p {
+  margin-top: 6px;
+}
+#shelly-page :is(.warning, .result) {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--shelly-orange);
+  overflow-wrap: anywhere;
+}
+#shelly-page .result.connected {
+  color: var(--shelly-green);
+}
+#shelly-page .result.checking {
+  color: var(--shelly-muted);
+}
+
+/* buttons */
+#shelly-page button {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+}
+#shelly-page button:focus-visible {
+  outline: 2px solid var(--shelly-accent);
+  outline-offset: 2px;
+}
+#shelly-page button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#shelly-page button.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 10px;
+  background: var(--shelly-soft);
+  white-space: nowrap;
+}
+#shelly-page button.action:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+#shelly-page button.main {
+  color: var(--shelly-accent);
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+  background: transparent;
+}
+#shelly-page button.danger {
+  color: var(--shelly-red);
+  border-color: currentColor;
+  background: transparent;
+}
+#shelly-page button.plain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+}
+#shelly-page button.plain:hover {
+  background: var(--shelly-soft);
+}
+
+/* head of the page */
+#shelly-page .head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1rem;
+}
+#shelly-page .head img {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+#shelly-page .head > div {
+  flex: 1;
+  min-width: 0;
+}
+#shelly-page .progress-line {
+  height: 4px;
+  margin-bottom: 1rem;
+  border-radius: 2px;
+  background: var(--shelly-line);
+  overflow: hidden;
+}
+#shelly-page .progress-line div {
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--shelly-accent);
+  transition: width 0.2s linear;
+}
+
+/* sections, panels and their rows */
+#shelly-page section {
+  margin-bottom: 1.5rem;
+}
+#shelly-page .section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+#shelly-page :is(.section-head, .item, .line) > div:first-child:not(.tile) {
+  flex: 1;
+  min-width: 0;
+}
+#shelly-page .panel {
+  border: 1px solid var(--shelly-line);
+  border-radius: 14px;
+}
+body.dark-mode #shelly-page .panel {
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+#shelly-page .panel + .panel {
+  margin-top: 10px;
+}
+#shelly-page .panel.open {
+  border-color: color-mix(in srgb, var(--shelly-accent) 45%, transparent);
+}
+#shelly-page .panel > * + * {
+  border-top: 1px solid var(--shelly-line);
+}
+#shelly-page .item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 14px 16px;
+}
+#shelly-page .line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+/* device cards */
+#shelly-page .tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 12px;
+  color: var(--shelly-accent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+#shelly-page .info {
+  flex: 1;
+  min-width: 0;
+}
+#shelly-page .name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  margin-bottom: 2px;
+}
+#shelly-page .actions {
+  display: flex;
+  gap: 8px;
+}
+#shelly-page .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--shelly-orange);
+  background: color-mix(in srgb, currentColor var(--shelly-tint), transparent);
+}
+#shelly-page .status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+#shelly-page .status.connected {
+  color: var(--shelly-green);
+}
+#shelly-page .status.notAdded {
+  color: var(--shelly-violet);
+}
+#shelly-page .status:is(.searching, .checking, .excluded) {
+  color: var(--shelly-grey);
+}
+#shelly-page .placeholder-card :is(.tile, .bar) {
+  color: inherit;
+  background: var(--shelly-line);
+}
+#shelly-page .placeholder-card .bar {
+  max-width: 100%;
+  height: 11px;
+  margin: 9px 0;
+  border-radius: 6px;
+}
+
+/* device editor */
+#shelly-page .group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+#shelly-page .buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+}
+#shelly-page .with-button {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+#shelly-page .with-button button {
+  margin-top: 24px;
+}
+#shelly-page .fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#shelly-page .field {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+#shelly-page .field.wide {
+  flex-basis: 100%;
+}
+#shelly-page .field .help {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* controls */
+#shelly-page input:is([type="text"], [type="password"]) {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--shelly-border);
+  border-radius: 10px;
+  background-color: var(--shelly-field);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+#shelly-page input::placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+#shelly-page .item > input[type="text"] {
+  width: 260px;
+  max-width: 50%;
+  flex: none;
+}
+#shelly-page input:focus-visible,
+#shelly-page .segments label:has(:focus-visible) {
+  outline: 2px solid var(--shelly-accent);
+  outline-offset: 1px;
+}
+#shelly-page input[aria-invalid="true"] {
+  border: 2px solid var(--shelly-red);
+}
+#shelly-page input[role="switch"] {
+  appearance: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  flex: none;
+  margin: 7px 0;
+  border: 0;
+  border-radius: 15px;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 38%, transparent);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+#shelly-page input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  transition: transform 0.15s;
+}
+#shelly-page input[role="switch"]:checked {
+  background: var(--shelly-switch);
+}
+#shelly-page input[role="switch"]:checked::after {
+  transform: translateX(22px);
+}
+#shelly-page .segments {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--shelly-soft);
+}
+#shelly-page .segments label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  font-weight: 500;
+  cursor: pointer;
+}
+#shelly-page .segments label:has(:checked) {
+  background: var(--shelly-selected);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  font-weight: 600;
+}
+#shelly-page .segments input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#shelly-invalid {
+  margin: 0 0 1rem;
+  padding: 12px 14px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+
+@media (max-width: 575px) {
+  #shelly-page :is(#shelly-rescan, .section-head button) {
+    width: 44px;
+    flex: none;
+    padding: 0;
+  }
+  #shelly-page :is(#shelly-rescan, .section-head button) span {
+    display: none;
+  }
+  #shelly-page .panel:not(.open) > .card-head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  #shelly-page .panel:not(.open) > .card-head .actions {
+    flex: 1 0 100%;
+  }
+  #shelly-page .panel:not(.open) > .card-head .actions button {
+    flex: 1;
+  }
+  #shelly-page .item.stacks,
+  #shelly-page .line:has(.segments) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  #shelly-page .item.stacks > input[type="text"] {
+    width: 100%;
+    max-width: none;
+  }
+}

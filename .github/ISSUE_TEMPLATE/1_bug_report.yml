@@ -26,6 +26,17 @@ body:
       description: What did you do, what did you expect, what happened instead?
     validations:
       required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How was the device added?
+      description: Shown in the plugin settings.
+      options:
+        - Found automatically
+        - Entry in the plugin settings
+        - Not found at all
+    validations:
+      required: true
   - type: input
     id: firmware
     attributes:
@@ -43,10 +54,15 @@ body:
   - type: input
     id: homebridge-version
     attributes:
-      label: Homebridge and Node.js version
-      placeholder: e.g. Homebridge 2.6.0, Node.js 24.1.0
+      label: Homebridge and Homebridge UI version
+      placeholder: e.g. Homebridge 2.6.0, Homebridge UI 5.31.0
     validations:
       required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      placeholder: e.g. 24.1.0
   - type: input
     id: system
     attributes:
@@ -60,3 +76,9 @@ body:
         The log around the time of the problem, with **Debug log** turned on in the plugin settings.
         It contains device IDs and IP addresses: remove what you don't want to share.
       render: text
+  - type: textarea
+    id: config
+    attributes:
+      label: Plugin configuration
+      description: The JSON of this plugin's settings (Homebridge UI → *Plugins* → ⋮ → *JSON Config*), if relevant. **Remove the password.**
+      render: json

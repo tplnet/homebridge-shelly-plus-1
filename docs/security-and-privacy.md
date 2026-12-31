@@ -27,4 +27,6 @@ The plugin collects no data and never connects to the internet. It uses these co
 | WebSocket to port 80 of each Shelly Plus 1 | Commands and states |
 | mDNS (UDP port 5353, multicast), can be turned off | Search for devices. Other Shelly devices answer as well, their answers are ignored |
 
+The settings page uses the same connections while it is open, and only reads from the devices.
+
 What is stored: device ID and last IP address in the accessory cache of Homebridge. With the debug log turned on, device IDs, IP addresses and messages of the devices are in the log, but never passwords.

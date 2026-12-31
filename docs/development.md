@@ -23,6 +23,8 @@ Other Homebridge versions: `npm install --no-save --ignore-scripts homebridge@1`
 | `src/rpc.ts` | One WebSocket connection: requests, answers, sign-in |
 | `src/discovery.ts` | Search with mDNS |
 | `src/config.ts`, `src/settings.ts` | Configuration, fixed names |
+| `homebridge-ui/server.js`, `check.js` | Settings page: search, check of a device. Uses the compiled code of the plugin |
+| `homebridge-ui/public/` | Settings page in the browser: `devices.js` rules, `page.js` elements, `texts.js` English and German |
 | `test/mock-plus1.mjs` | Simulated Shelly Plus 1 |
 
 Protocol: [Shelly Gen2+ API](https://shelly-api-docs.shelly.cloud/gen2/)
@@ -34,6 +36,7 @@ Protocol: [Shelly Gen2+ API](https://shelly-api-docs.shelly.cloud/gen2/)
 - Only the Shelly Plus 1. No features for other models.
 - No real device IDs, addresses or names in code, tests and documentation.
 - Nothing is imported from `homebridge` at runtime, only types. Values such as `HAPStatus` come from `api.hap`.
+- The settings page never switches a device, and it saves options it does not know unchanged.
 - Texts for users say "Apple Home", not "HomeKit".
 
 Publishing a version: see [releasing.md](releasing.md).

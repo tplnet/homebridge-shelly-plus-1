@@ -2,7 +2,27 @@
 
 [← Back to the README](../README.md)
 
-The format is the one of homebridge-shelly-ng. All options are optional. The plugin settings in the Homebridge UI contain them as well.
+The format is the one of homebridge-shelly-ng. All options are optional.
+
+## Settings page
+
+The plugin settings in the Homebridge UI contain all options, in English or German. The page searches the network and shows each device with its status:
+
+| Status | Meaning |
+| --- | --- |
+| Connected | The address, the ID and the password are right |
+| Not reachable | No answer from the address |
+| Not found | No address known, and the device does not answer the search |
+| Another device at this address | The IP address now belongs to another Shelly Plus 1 |
+| Password missing, password wrong | Enter the password of the device's web interface |
+| Not supported | Not a Shelly Plus 1 |
+| Not set up | Found, but the search of the plugin is off and there is no entry |
+
+- **Add device:** enter the IP address and click *Check*. The device ID and the name are filled in.
+- **Edit** takes a device found automatically into the settings. It stays in Apple Home.
+- The page only reads from the devices, it never switches them. Changes apply after *Save* and a restart.
+
+## Options in `config.json`
 
 ```json
 {

@@ -1,8 +1,8 @@
 {
   "pluginAlias": "ShellyNG",
   "pluginType": "platform",
+  "customUi": true,
   "singular": true,
-  "headerDisplay": "Only for the **Shelly Plus 1** (model SNSW-001X16EU, UL version SNSW-001X15UL). Devices are searched for automatically. If one is not found, enter it below with its ID and IP address.",
   "schema": {
     "type": "object",
     "properties": {
@@ -90,26 +90,5 @@
         }
       }
     }
-  },
-  "layout": [
-    "name",
-    "mdns.enable",
-    "mdns.interface",
-    {
-      "key": "devices",
-      "type": "array",
-      "title": "Devices (optional)",
-      "expandable": true,
-      "expanded": false,
-      "items": [
-        "devices[].id",
-        "devices[].name",
-        "devices[].hostname",
-        { "key": "devices[].password", "type": "password" },
-        "devices[].switch:0.type",
-        "devices[].exclude"
-      ]
-    },
-    "debug"
-  ]
+  }
 }

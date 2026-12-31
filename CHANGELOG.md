@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.0-beta.8 (2026-12-31)
+
+The control of the devices is unchanged. Existing settings are kept.
+
+### Added
+
+- New page for the plugin settings, in English and German: it searches the network and shows each device with its status (connected, not reachable, password wrong, another device at this address …).
+- **Add device** only needs the IP address: *Check* reads the device ID, and shows whether the device is a Shelly Plus 1 and whether the password is correct.
+- If a device has got a new IP address, it can be taken over with one click.
+- Wrong or missing values are shown before saving.
+
+### Changed
+
+- New runtime dependency `@homebridge/plugin-ui-utils` (by the Homebridge project), needed for the settings page.
+
 ## 0.1.0-beta.7 (2026-12-31)
 
 First version on npm. The plugin works like 0.1.0-beta.6.

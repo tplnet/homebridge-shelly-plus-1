@@ -57,9 +57,14 @@ export default [
             '@typescript-eslint/no-floating-promises': 'error',
         },
     },
-    // Scripts and tests: plain JavaScript for Node.js
+    // Scripts, tests and the server part of the settings page: plain JavaScript for Node.js
     {
-        files: ['**/*.mjs'],
+        files: ['**/*.mjs', 'homebridge-ui/*.js'],
         languageOptions: { globals: globals.node },
+    },
+    // Settings page in the browser
+    {
+        files: ['homebridge-ui/public/*.js'],
+        languageOptions: { globals: { ...globals.browser, homebridge: 'readonly' } },
     },
 ];

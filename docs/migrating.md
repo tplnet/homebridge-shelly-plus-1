@@ -12,8 +12,6 @@ Only for the **Shelly Plus 1** (`SNSW-001X16EU`, `SNSW-001X15UL`). If you use ot
    ```sh
    npm uninstall homebridge-shelly-ng && npm install @tplnet/homebridge-shelly-plus-1 && npm ls @tplnet/homebridge-shelly-plus-1
    ```
-
-   While there is no regular version yet, use `@tplnet/homebridge-shelly-plus-1@beta`.
 3. **Only if the last line shows the new plugin and its version**, restart Homebridge. Leave the configuration unchanged, also `_bridge`.
 4. The log shows once per device *"it seems like the plugin name changed from 'homebridge-shelly-ng' to '@tplnet/homebridge-shelly-plus-1'"*, then *Connected*.
 

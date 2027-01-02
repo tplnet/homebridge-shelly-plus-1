@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.1.0 (2027-01-02)
+
+First regular version: keeps the Shelly Plus 1 (`SNSW-001X16EU`) working in Apple Home with current Homebridge versions. A small replacement for [homebridge-shelly-ng](https://github.com/alexryd/homebridge-shelly-ng) 1.6.0, for this device only. Coming from homebridge-shelly-ng, please read [Migrating](https://github.com/tplnet/homebridge-shelly-plus-1/blob/main/docs/migrating.md) first.
+
+Unchanged since 0.1.0-beta.10. The changes below are compared with homebridge-shelly-ng 1.6.0.
+
+### Added
+
+- Settings page in the Homebridge UI, in English and German: shows each device with its status (connected, not reachable, password wrong …) and whether it has an entry in the settings or is used automatically.
+- **Add device** only needs the IP address: *Check* reads the device ID, and shows whether the device is a Shelly Plus 1 and whether the password is correct.
+- **Debug log** can be turned on in the plugin settings, without the debug mode of Homebridge.
+
+### Changed
+
+- Rooms, names and automations of the Shelly Plus 1 in Apple Home are kept, the configuration stays as it is.
+- A device that cannot be reached shows "No Response" in Apple Home instead of its last known state.
+- The search also asks the devices directly, so that it finds them more reliably in networks that lose multicast messages.
+- The name from the plugin settings is shown in the device view of the Homebridge UI.
+- Other Shelly models are not supported. Their accessories are kept, but cannot be controlled.
+
+### Fixed
+
+- A command from Apple Home is always sent, also if the plugin believes that the relay is in that state already.
+- After a connection was lost, the plugin connects again after at most one minute and reads the state of the relay. The state is also checked every 30 seconds.
+- A device whose IP address has changed is found again without a restart of Homebridge, if it answers the search and has no fixed address in the settings.
+
+### Security
+
+- Before a device is switched, its ID is checked: another device at the same address is never switched.
+- Three maintained runtime dependencies instead of the library `shellies-ng`, and a size limit for messages of a device.
+
 ## 0.1.0-beta.10 (2026-12-31)
 
 ### Changed

@@ -65,7 +65,7 @@ The plugin shows the relay as a switch or an outlet. The input of the device and
 
 ## Why this plugin?
 
-The Shelly Plus 1 is a device of the second generation. It has no Matter support, and Shelly no longer adds features to its firmware. It still works well, but needs a plugin for Apple Home – and the last version of `homebridge-shelly-ng` is from 2022.
+The Shelly Plus 1 is a device of the second generation. It still works well, but needs a plugin for Apple Home. When this plugin was created (December 2026), the device had no Matter support, and the latest version of `homebridge-shelly-ng` (1.6.0) was from August 2022.
 
 This plugin is for everybody who wants to **keep these devices** instead of replacing them: compatible with current Homebridge versions, with security updates and automatic checks. New features or further devices are not its goal.
 
